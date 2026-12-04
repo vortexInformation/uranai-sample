@@ -1290,7 +1290,7 @@ if(typeof document!=="undefined"){
     });
     $("tarotOpenBtn").disabled=!(tSelected.length===3 && !tRevealed);
     const tc=document.querySelector(".tarot-cards");
-    if(tc) tc.classList.toggle("on", tSelected.length===3 || tRevealed);
+    if(tc) tc.classList.toggle("on", tRevealed);
   }
   function tFrontHTML(ci){
     return '<div class="inner"><span class="rays"></span><span class="corn tl">✦</span><span class="corn tr">✦</span><span class="corn bl">✦</span><span class="corn br">✦</span>'
@@ -1309,7 +1309,7 @@ if(typeof document!=="undefined"){
       front.innerHTML=tFrontHTML(card.i);
       const inner=$("tflip"+k);
       inner.style.transitionDelay=(k*0.45)+"s";
-      tLater(()=>{ inner.classList.add("open"); },40);
+      tLater(()=>{ inner.classList.add("open"); },500);
       tLater(()=>{
         const lab=$("tlabel"+k);
         lab.className=card.rev?"rev-label":"up-label";
@@ -1318,7 +1318,7 @@ if(typeof document!=="undefined"){
         tx.textContent=TAROT[card.i][card.rev?2:1];
         tx.classList.add("show");
         if(k===2) tStatus("3枚のカードが開きました。もう一度引くときは「もう一度引く」を押してください。");
-      }, 650+k*450);
+      }, 1150+k*450);
     });
   }
   document.querySelectorAll(".tback").forEach((b,k)=>{
