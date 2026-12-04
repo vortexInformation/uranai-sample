@@ -232,6 +232,9 @@ background:repeating-linear-gradient(45deg, rgba(201,168,106,.13) 0 1px, transpa
 box-shadow:0 8px 22px rgba(0,0,0,.55)}
 .tface-back .tback-ring{width:54px;height:54px;font-size:22px}
 .tflip .tface-front.tcard{position:absolute;inset:0;width:auto;height:auto;margin:0;transform:rotateY(180deg)}
+.tflip-inner.done{transform:none;transition:none}
+.tflip-inner.done .tface-front{transform:none}
+.tflip-inner.done .tface-back{display:none}
 /* 第5版：表面イラストと整列 */
 .tcard .inner{justify-content:flex-start;gap:5px;padding:9px 7px}
 .tcard .art{width:100%;flex:1 1 auto;min-height:0;border:1px solid rgba(201,168,106,.5);border-radius:6px;overflow:hidden;background:#0f0b1e}
@@ -1319,6 +1322,7 @@ if(typeof document!=="undefined"){
         tx.classList.add("show");
         if(k===2) tStatus("3枚のカードが開きました。もう一度引くときは「もう一度引く」を押してください。");
       }, 1150+k*450);
+      tLater(()=>{ inner.classList.add("done"); }, 1350+k*450);
     });
   }
   document.querySelectorAll(".tback").forEach((b,k)=>{
@@ -1344,6 +1348,7 @@ if(typeof document!=="undefined"){
     for(let k=0;k<3;k++){
       const inner=$("tflip"+k);
       inner.classList.remove("open");
+      inner.classList.remove("done");
       inner.style.transitionDelay="0s";
       $("tfront"+k).innerHTML="";
       const lab=$("tlabel"+k);
