@@ -226,12 +226,12 @@ background:repeating-conic-gradient(from 0deg at 50% 50%, rgba(233,207,143,.13) 
 .tflip{perspective:900px;width:168px;max-width:100%;aspect-ratio:5/8.6;margin:0;flex:none;align-self:center}
 .tflip-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.3,1)}
 .tflip-inner.open{transform:rotateY(180deg)}
-.tface{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:12px}
+.tface{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:12px}
 .tface-back{display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);padding:6px;
 background:repeating-linear-gradient(45deg, rgba(201,168,106,.13) 0 1px, transparent 1px 12px),repeating-linear-gradient(-45deg, rgba(201,168,106,.13) 0 1px, transparent 1px 12px),linear-gradient(165deg,#2b2150,#171230 70%);
 box-shadow:0 8px 22px rgba(0,0,0,.55)}
 .tface-back .tback-ring{width:54px;height:54px;font-size:22px}
-.tflip .tface-front.tcard{position:absolute;inset:0;width:auto;height:auto;margin:0;transform:rotateY(180deg)}
+.tflip .tface-front.tcard{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;transform:rotateY(180deg);aspect-ratio:auto}
 .tflip-inner.done{transform:none;transition:none}
 .tflip-inner.done .tface-front{transform:none}
 .tflip-inner.done .tface-back{display:none}
