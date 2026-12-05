@@ -343,7 +343,7 @@ box-shadow:0 8px 22px rgba(0,0,0,.55)}
 <h2 class="mincho">数秘術 <span class="badge a">基準プラン</span></h2>
 <p class="intro">生年月日から導くライフパスナンバーで、人生のテーマを読む構成です。生年月日だけで完結する、手軽で人気のメニューです。</p>
 <div class="result" id="r-numerology"><span class="placeholder">「まとめて占う」を押すと結果が表示されます。</span></div>
-<p class="memo">必要な入力：生年月日 ／ マスターナンバー（11・22・33）は一桁化せず、そのまま読みます。誕生数・表現数などの追加はご相談ください。</p>
+<p class="memo">必要な入力：生年月日 ／ マスターナンバー（11・22・33）は一桁化せず、そのまま読みます。表現数・ソウル数などの追加はご相談ください。</p>
 </section>
 
 <!-- ================= 5. 九星気学 ================= -->
@@ -351,7 +351,7 @@ box-shadow:0 8px 22px rgba(0,0,0,.55)}
 <h2 class="mincho">九星気学 <span class="badge a">基準プラン</span></h2>
 <p class="intro">生まれ年から導く本命星で、気質と運の土台を読む構成です。</p>
 <div class="result" id="r-kyusei"><span class="placeholder">「まとめて占う」を押すと結果が表示されます。</span></div>
-<p class="memo">必要な入力：生年月日 ／ 年の切り替わりは立春で判定します。月命星・日命星や吉方位の追加はご相談ください。</p>
+<p class="memo">必要な入力：生年月日 ／ 年の切り替わりは立春で判定します。日命星や吉方位の追加はご相談ください。</p>
 </section>
 
 <!-- ================= 6. タロット ================= -->
@@ -823,6 +823,56 @@ const EL_PHRASE={
 "地":{core:"現実感覚と継続力に優れた地の気質",love:"ゆっくり育てる恋が合います。安心感と誠実さが信頼につながります",work:"積み上げ型の仕事で真価を発揮。数字と実務に強いタイプです",money:"堅実に貯める力があります。長期の積み立てや形に残る買い物と相性が良いでしょう"},
 "風":{core:"情報とご縁を運ぶ風の気質",love:"会話の楽しさが恋を進めます。束縛より風通しのよい関係が続きます",work:"企画・発信・つなぐ役割が得意。複数のことを並行できる器用さがあります",money:"情報収集力が金運に直結します。流行の波に早く気づけるタイプです"},
 "水":{core:"感受性と共感力に富んだ水の気質",love:"心の距離が近いほど深く愛します。優しさが最大の魅力です",work:"人の気持ちを読む仕事で力を発揮。サポート役や対人分野が向きます",money:"気持ちの波が支出に出やすい面も。心が満たされる使い方を決めておくと安定します"}};
+
+/* 太陽と月の角度（月相）8分類：[名前, 本文] */
+const MOON_PHASE=[
+["新月（太陽と月が重なる頃）","太陽と月がほぼ重なる新月の頃の生まれです。意志と感情が一体になっていて、直感のままに動き始める力があります。自分の内側の声が羅針盤になるタイプです"],
+["三日月（満ちていく月）","新月を過ぎ、月が満ちていく三日月の頃の生まれです。新しいものを育てる意欲に恵まれ、試行錯誤しながら前へ進む力があります"],
+["上弦の月（太陽と月が90度）","太陽と月が90度を取る上弦の頃の生まれです。意志と感情の間に生まれる葛藤が、そのまま行動力の源になります。壁にぶつかるほど燃えるタイプです"],
+["盈月（満月に近づく月）","満月に近づく盈月の頃の生まれです。目標を見据えて調整し、仕上げていく力があります。完成度へのこだわりが強みです"],
+["満月（太陽と月が向き合う頃）","太陽と月が向き合う満月の頃の生まれです。自分と感情、理性と本音が引っ張り合う分、人の気持ちにも敏感です。対人関係の中で自分を知るタイプです"],
+["種まきの月（満月を過ぎた月）","満月を過ぎた種まきの月の頃の生まれです。経験を分かち合い、伝えることに喜びを見つけます。学んだことを周りに還元する力があります"],
+["下弦の月（太陽と月が再び90度）","太陽と月が再び90度を取る下弦の頃の生まれです。物事を見直し、要らないものを手放す力があります。転機で方向転換できる柔軟さが強みです"],
+["バルサミック（新月の直前の月）","新月の直前、月が細くなる頃の生まれです。静かな内省力と、終わりから始まりを見通す直感があります。充電の時間を大切にするタイプです"]
+];
+
+/* インド：月がラグナから数えた位置（カテゴリ別） */
+const VEDIC_HOUSE_CAT=[0,4,3,2,1,5,2,5,1,2,3,5];
+const VEDIC_HOUSE_TEXT=[
+["同体（ラグナと同じ星座）","月がラグナと同じ星座にあります。心と体の向きが一致し、感情のままに生き方が定まりやすい配置です。自分の気持ちに正直なほど運が開けます"],
+["トリコーナ（吉の位置）","月がラグナから数えてトリコーナ（5番目・9番目の吉の位置）にあります。知性と幸運に恵まれやすく、学びや善い行いが運を押し上げる配置です"],
+["ケンドラ（要の位置）","月がラグナから数えてケンドラ（4・7・10番目の要の位置）にあります。家庭・対人・仕事の土台が人生の軸になり、心の安定が成果につながる配置です"],
+["成長の位置","月がラグナから数えて成長の位置（3・11番目）にあります。努力を重ねるほど心が強くなる配置で、歳を重ねるごとに運が上向くタイプです"],
+["蓄積の位置","月がラグナから数えて2番目（蓄積の位置）にあります。言葉と財産、心の安定が結びついた配置で、コツコツ蓄えることが運を育てます"],
+["試練の位置","月がラグナから数えて試練の位置（6・8・12番目）にあります。心が揺れる場面を経験しやすい分、内面を整える工夫が人生の鍵になる配置です。瞑想や休息の習慣が助けになります"]
+];
+/* 四柱推命：十二運星 */
+const JUNIUN_STAGES=["長生","沐浴","冠帯","臨官","帝旺","衰","病","死","墓","絶","胎","養"];
+const JUNIUN_START={0:11,1:6,2:2,3:9,4:2,5:9,6:5,7:0,8:8,9:3};
+const JUNIUN_TEXT={
+"長生":"生まれたての勢いと、周りに助けられる運。始める力と吸収力に恵まれます",
+"沐浴":"華やかさと不安定さが同居する星。変化の多い場面で個性が光ります",
+"冠帯":"社会に出て認められ始める星。向上心が力になり、表舞台に強い運です",
+"臨官":"働き盛りの安定した力を持つ星。責任ある立場で実力を発揮します",
+"帝旺":"最も勢いの強い星。頂点に立つエネルギーがあり、主導権を握る運です",
+"衰":"勢いが落ち着き、守りの力が増す星。経験を活かす場面で強さを発揮します",
+"病":"感受性が鋭くなる星。人の痛みが分かる分、無理をしない調整が鍵です",
+"死":"静けさと精神性が高まる星。表の活動より内面の充実が運を育てます",
+"墓":"蓄える力と探究心の星。コツコツ集めた知識や財産が力になります",
+"絶":"変化と自由の星。環境が変わりやすく、身軽さがそのまま強みになります",
+"胎":"次の始まりを宿す星。準備と計画の場面で力を蓄える運です",
+"養":"育まれ、育てる星。人との縁の中で運が育ち、面倒見の良さが実を結びます"};
+/* 数秘術：誕生数（生まれ日）の持ち味 */
+const BDAY_TEXT={1:"リーダー気質と始める力。自分の道を自分で切り開く持ち味です",2:"繊細な共感力と調整力。人と人の間をつなぐ持ち味です",3:"表現力と明るさ。言葉や創作で場を明るくする持ち味です",4:"堅実さと継続力。土台を作って守る持ち味です",5:"好奇心と変化への強さ。動きの中で運を掴む持ち味です",6:"面倒見の良さと責任感。身近な人を支える持ち味です",7:"探究心と直感。1つのことを深く掘る持ち味です",8:"実現力と経済感覚。形にして結果を出す持ち味です",9:"包容力と理想。広い視野で人を受け止める持ち味です",11:"鋭い直感と感受性。ひらめきを人に伝える持ち味です",22:"大きな構想を形にする力。理想を現実に落とす持ち味です"};
+/* 九星気学：月命星（節月と本命星から近似計算） */
+function getsumesei(y,m,d, honStar){
+  const B=[[1,6,11],[2,4,0],[3,6,1],[4,5,2],[5,6,3],[6,6,4],[7,7,5],[8,8,6],[9,8,7],[10,8,8],[11,7,9],[12,7,10]];
+  let k=10;
+  for(const b of B){ if(m>b[0]||(m===b[0]&&d>=b[1])) k=b[2]; }
+  const base=([1,4,7].includes(honStar)?8:([2,5,8].includes(honStar)?2:5));
+  let g=base-k; while(g<=0) g+=9; while(g>9) g-=9;
+  return g;
+}
 const MASTER_DETAIL={
 "甲":"甲（きのえ）は大樹の気質です。曲がったことを嫌い、目標に向かってまっすぐ伸びようとする正直さが軸にあります。人に頼るのは苦手でも、その一本気な姿勢が周囲の信頼を集め、長く付き合える人を惹きつけます。根を張る環境が定まるほど大きく育つタイプなので、土台となる場所や仕事を大事にすると運が安定します。",
 "乙":"乙（きのと）は草花の気質です。強風にもしなって折れない柔らかさがあり、相手や場に合わせて形を変えられる適応力が強みです。目立つことより実を結ぶことを優先する現実感覚も持ち合わせています。一見穏やかでも芯は強く、自分の居場所を決めたら静かに、しかし確実に根を広げていくタイプです。",
@@ -1127,6 +1177,9 @@ if(typeof document!=="undefined"){
       else{ moonHTML='<span class="v">'+SIGNS[m0]+' または '+SIGNS[m1]+'</span><br>この日は月の星座が'+SIGNS[m0]+'から'+SIGNS[m1]+'へ移るため、月星座は出生時間によって変わります。'; }
       ascHTML='<span class="v">不明</span><br>ASCは出生時間によって大きく変わるため、時間不明の場合は表示していません。';
     }
+    const phIdx=Math.floor(norm360(r.moonL-r.sunL)/45)%8;
+    const PH=MOON_PHASE[phIdx];
+    const phaseNote=timeKnown?"":'<span style="color:var(--sub);font-size:12px">（出生時間不明のため、正午の月の位置で計算した目安です）</span>';
     $("r-west").innerHTML=
       '<div class="flex2">'
       +'<div class="emblem-box">'+emblemSVG(r.sunI)+'<div class="emblem-cap">太陽星座の紋章（モチーフ(属性)画像）</div></div>'
@@ -1137,6 +1190,7 @@ if(typeof document!=="undefined"){
       +'<p class="kv"><span class="k">月星座 ― 心の傾向・素の自分</span>'+moonHTML+'</p>'
       +'<p class="kv"><span class="k">ASC（アセンダント） ― 第一印象</span>'+ascHTML+'</p>'
       + timeNote
+      +'<p class="kv"><span class="k">太陽と月の角度 ― 月相</span><span class="v">'+PH[0]+'</span><br>'+PH[1]+phaseNote+'</p>'
       +'<h4 class="mincho">総合リーディング（太陽×月のエレメントから）</h4>'
       +'<div class="comp-grid">'
       +'<div class="comp-item"><div class="t">基本性格</div><p>'+(sunEl===moonEl ? P.core+'があなたの軸。太陽と月が同じ気質を示していて、外の顔と素の自分が一致しやすいタイプです。' : P.core+'があなたの軸。内面には'+P.sub.core+'も流れていて、外の顔と素の自分の両方を知ることがバランスの鍵になります。')+'</p></div>'
@@ -1147,6 +1201,9 @@ if(typeof document!=="undefined"){
 
     /* ===== 四柱推命 ===== */
     const fp=r.fp, dayIdx=fp.day.stem;
+    const juStart=JUNIUN_START[dayIdx];
+    const juIdx=(dayIdx%2===0)? (fp.day.branch-juStart+12)%12 : (juStart-fp.day.branch+12)%12;
+    const juStage=JUNIUN_STAGES[juIdx];
     function cell(p, isDay){
       if(!p) return '<td class="kan">―</td>';
       return '<td class="kan">'+STEMS[p.stem]+'</td>';
@@ -1173,6 +1230,7 @@ if(typeof document!=="undefined"){
       +'<div class="flex2" style="margin-top:14px"><div class="emblem-box">'+masterEmblemSVG(dayIdx)+'<div class="emblem-cap">日主エンブレム</div></div>'
       +'<div class="grow"><p class="kv"><span class="k">日干（日主）― あなたの核となる気</span><span class="v">'+STEMS[dayIdx]+'（'+STEM_EL[dayIdx]+'・'+(dayIdx%2===0?"陽":"陰")+'）</span></p>'
       +'<p>'+MASTER_DETAIL[STEMS[dayIdx]]+'</p></div></div>'
+            +'<p class="kv"><span class="k">十二運星（日柱） ― 日干の勢いの段階</span><span class="v">'+juStage+'</span><br>'+JUNIUN_TEXT[juStage]+'</p>'
       +'<h4 class="mincho">五行の出現数（簡易集計）</h4>'+bars
       +'<p>四柱に最も多く現れるのは<strong>'+strongest+'の気</strong>（'+r.counts[strongest]+'つ）です。'+EL_COMMENT[strongest]
       +' 一方で<strong>'+weakest+'の気</strong>は'+r.counts[weakest]+'つと少なめです。'+EL_COMMENT[weakest]+'を意識的に取り入れると、全体の流れが整いやすくなります。</p>'
@@ -1195,6 +1253,8 @@ if(typeof document!=="undefined"){
     if(timeKnown){
       const lagEl=SIGN_EL[r.sidAscI], vMoonEl=SIGN_EL[r.sidMoonI];
       const VP={core:EL_PHRASE[lagEl].core, sub:EL_PHRASE[vMoonEl]};
+      const mHouse=((r.sidMoonI-r.sidAscI)%12+12)%12+1;
+      const mHouseCat=VEDIC_HOUSE_TEXT[VEDIC_HOUSE_CAT[mHouse-1]];
       $("r-vedic").innerHTML=
         '<div class="flex2">'
         +'<div class="emblem-box">'+vedicEmblemSVG(r.sidAscI)+'<div class="emblem-cap">ラグナの紋章（モチーフ(属性)画像）</div></div>'
@@ -1203,6 +1263,7 @@ if(typeof document!=="undefined"){
         +'<p class="kv"><span class="k">ラグナ（ASC） ― 人生の土台・外に現れる性質</span>'+vedicAscHTML+'</p>'
         +'<p class="kv"><span class="k">月の星座 ― 心のありか（恒星方式）</span>'+vedicMoonHTML+'</p>'
         +'<p class="kv"><span class="k">月の宿（ナクシャトラ） ― 生まれ持った星宿</span>'+nakHTML+'</p>'
+                +'<p class="kv"><span class="k">月の位置 ― ラグナから数えたハウス</span><span class="v">'+mHouse+'番目（'+mHouseCat[0]+'）</span><br>'+mHouseCat[1]+'</p>'
         +'<h4 class="mincho">総合リーディング（ラグナ×月のエレメントから）</h4>'
         +'<div class="comp-grid">'
         +'<div class="comp-item"><div class="t">基本性格</div><p>'+(lagEl===vMoonEl ? VP.core+'があなたの軸。ラグナと月が同じ気質を示していて、外の顔と素の自分が一致しやすいタイプです。' : VP.core+'があなたの軸。内面には'+VP.sub.core+'も流れていて、外の顔と素の自分の両方を知ることがバランスの鍵になります。')+'</p></div>'
@@ -1220,9 +1281,11 @@ if(typeof document!=="undefined"){
     }
 
     /* ===== 数秘術 ===== */
+    const bdNum=(()=>{let n=d;while(n>9&&n!==11&&n!==22){n=String(n).split("").reduce((a,c)=>a+ +c,0)}return n})();
     $("r-numerology").innerHTML=
       (NUMEROLOGY_IMG[r.lp] ? '<div class="emblem-box" style="margin:0 auto"><img class="emblem-img" src="'+NUMEROLOGY_IMG[r.lp]+'" alt="ライフパスナンバー'+r.lp+'の紋章イラスト" width="240" height="240"><div class="emblem-cap">ライフパスナンバーの紋章（モチーフ(属性)画像）</div></div>' : '<div style="text-align:center;margin:4px 0 0"><span class="lp-num">'+r.lp+'</span></div>')
-      +'<p class="kv"><span class="k">ライフパスナンバー ― 人生のテーマ</span><span class="v">'+r.lp+'</span></p>'
+            +'<p class="kv"><span class="k">ライフパスナンバー ― 人生のテーマ</span><span class="v">'+r.lp+'</span></p>'
+      +'<p class="kv"><span class="k">誕生数 ― 生まれ日が示す持ち味</span><span class="v">'+bdNum+'</span><br>'+BDAY_TEXT[bdNum]+'</p>'
       +'<div class="comp-grid">'
       +'<div class="comp-item"><div class="t">基本性格</div><p>'+LP_THEME[r.lp]+'</p></div>'
       +'<div class="comp-item"><div class="t">恋愛</div><p>'+LP_EXTRA[r.lp][0]+'</p></div>'
@@ -1233,9 +1296,11 @@ if(typeof document!=="undefined"){
 
     /* ===== 九星気学 ===== */
     const hm=honmeisei(y,m,d), ks=KYUSEI[hm.star-1];
+    const gs=KYUSEI[getsumesei(y,m,d,hm.star)-1];
     $("r-kyusei").innerHTML=
       '<div class="emblem-box" style="margin:0 auto"><img class="emblem-img" src="'+KYUSEI_IMG[hm.star-1]+'" alt="'+ks[0]+'の紋章イラスト" width="240" height="240"><div class="emblem-cap">本命星の紋章（モチーフ(属性)画像）</div></div>'
-      +'<p class="kv"><span class="k">本命星 ― 生まれ年の星</span><span class="v">'+ks[0]+'</span><br>'+ks[1]+'</p>'
+            +'<p class="kv"><span class="k">本命星 ― 生まれ年の星</span><span class="v">'+ks[0]+'</span><br>'+ks[1]+'</p>'
+      +'<p class="kv"><span class="k">月命星 ― 生まれ月の星</span><span class="v">'+gs[0]+'</span><br>'+gs[1]+'。月命星は、本命星の内側で働く傾向や、若い頃の性質を表すとされます。</p>'
       +'<div class="comp-grid">'
       +'<div class="comp-item"><div class="t">基本性格</div><p>'+KYUSEI_DETAIL[hm.star-1]+'</p></div>'
       +'<div class="comp-item"><div class="t">恋愛</div><p>'+KY_EXTRA[hm.star][0]+'</p></div>'
