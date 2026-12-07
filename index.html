@@ -30,7 +30,10 @@ font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothi
 -webkit-text-size-adjust:100%;
 }
 .mincho{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif}
-.wrap{max-width:900px;margin:0 auto;padding:28px 16px 60px;min-width:0}
+.wrap{position:relative;max-width:900px;margin:0 auto;padding:28px 16px 60px;min-width:0}
+.aisho-link{position:absolute;top:0;right:16px;z-index:5;display:block;padding:14px 24px 16px;border-radius:0 0 16px 16px;background:linear-gradient(155deg,#ef4b8b,#c2185b 62%,#a4134f);color:#fff;text-decoration:none;text-align:center;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","YuMincho","Yu Mincho","Noto Serif JP",serif;font-size:17px;line-height:1.55;letter-spacing:.08em;box-shadow:0 8px 20px rgba(0,0,0,.38)}
+.aisho-link:hover{filter:brightness(1.08)}
+@media (max-width:560px){.aisho-link{right:12px;padding:10px 16px 12px;font-size:15px;border-radius:0 0 13px 13px}}
 header.site-head{text-align:center;padding:26px 8px 6px}
 header.site-head .orn{color:var(--gold);letter-spacing:.6em;font-size:13px}
 header.site-head h1{font-size:29px;margin:6px 0 8px;letter-spacing:.06em;color:var(--gold-pale)}
@@ -273,6 +276,7 @@ box-shadow:0 8px 22px rgba(0,0,0,.55)}
 </head>
 <body>
 <div class="wrap">
+<a class="aisho-link" href="https://vortexInformation.github.io/uranai-sample/aisho-west.html" target="_blank" rel="noopener">相性占いは<br>こちら</a>
 
 <header class="site-head">
 <div class="orn">✦ ✦ ✦</div>
